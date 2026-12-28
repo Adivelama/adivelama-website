@@ -67,6 +67,24 @@ for (const role of boardRoles) {
 
 document.querySelector("#current-year").textContent = new Date().getFullYear();
 
+const themeToggle = document.querySelector(".theme-toggle");
+const themeIcon = themeToggle.querySelector(".theme-icon");
+const themeLabel = themeToggle.querySelector(".theme-label");
+const setNightMode = (enabled) => {
+  document.documentElement.dataset.theme = enabled ? "night" : "day";
+  themeToggle.setAttribute("aria-pressed", String(enabled));
+  themeToggle.setAttribute("aria-label", `Switch to ${enabled ? "day" : "night"} mode`);
+  themeIcon.textContent = enabled ? "☀" : "☾";
+  themeLabel.textContent = enabled ? "Day mode" : "Night mode";
+  localStorage.setItem("adivelama-theme", enabled ? "night" : "day");
+};
+
+const savedTheme = localStorage.getItem("adivelama-theme");
+setNightMode(savedTheme === "night");
+themeToggle.addEventListener("click", () => {
+  setNightMode(themeToggle.getAttribute("aria-pressed") !== "true");
+});
+
 const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#site-nav");
 
