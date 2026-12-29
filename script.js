@@ -25,6 +25,14 @@ const boardRoles = [
   "Education & scholarships",
   "Community welfare",
   "Area representative",
+  "Board member",
+  "Board member",
+  "Board member",
+  "Board member",
+  "Board member",
+  "Board member",
+  "Board member",
+  "Board member",
 ];
 
 const areaGrid = document.querySelector("#area-grid");
